@@ -119,8 +119,20 @@ export async function ensureLedgerBranch(gh: GH, target?: RepoRef): Promise<void
     if (httpStatus(e) !== 404) throw toToolError(e, "checking the ledger branch");
   }
 
-  // Empty tree -> root commit with NO parents -> new ref. Touches nothing else.
-  const tree = await gh.rest.git.createTree({ owner, repo, tree: [] });
+  // Minimal non-empty tree -> root commit with NO parents -> new ref. Touches nothing else.
+  // GitHub's Git Data API rejects an empty `tree: []` with 422 "Invalid tree info".
+  const tree = await gh.rest.git.createTree({
+    owner,
+    repo,
+    tree: [
+      {
+        path: ".kodex/README.md",
+        mode: "100644",
+        type: "blob",
+        content: "Managed orphan branch for Kodex MCP sandbox session ledgers.\n",
+      },
+    ],
+  });
   const commit = await gh.rest.git.createCommit({
     owner,
     repo,
