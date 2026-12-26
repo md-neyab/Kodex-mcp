@@ -23,7 +23,7 @@
     "mcp:inspect": "npx @modelcontextprotocol/inspector"
   },
   "dependencies": {
-    "@electric-sql/pglite": "0.6.3",
+    "@electric-sql/pglite": "0.6.4",
     "@modelcontextprotocol/server": "^2.5.0",
     "@octokit/core": "^7.0.8",
     "@octokit/plugin-rest-endpoint-methods": "^18.0.0",
